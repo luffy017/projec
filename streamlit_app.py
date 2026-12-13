@@ -52,6 +52,7 @@ def get():
     return P, opts, sorted(P.data.original_language.dropna().unique())
 
 P, opts, langs = get()
+st.title("Made by MY NOSE")
 st.title("Will your film earn back twice its budget?")
 st.write("Enter what you know before release. Two CatBoost models estimate the chance of success and the box-office revenue.")
 
