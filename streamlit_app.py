@@ -52,7 +52,21 @@ def get():
     return P, opts, sorted(P.data.original_language.dropna().unique())
 
 P, opts, langs = get()
-st.title("Made by MY NOSE")
+import base64
+
+logo = ROOT / "logo.png"
+if logo.exists():
+    data = base64.b64encode(logo.read_bytes()).decode()
+    icon = f'<img src="data:image/png;base64,{data}" style="width:90px;height:90px;object-fit:cover;border-radius:50%">'
+else:
+    icon = '<span style="font-size:4rem">🎬</span>'
+
+st.markdown(f"""
+<div style="display:flex;justify-content:center;align-items:center;gap:1rem;flex-wrap:wrap;text-align:center">
+  {icon}
+  <div class="big" style="color:#3ddc84;font-size:clamp(1.8rem,4vw,3rem)">Made by my nose </div>
+</div>
+""", unsafe_allow_html=True)
 st.title("Will your film earn back twice its budget?")
 st.write("Enter what you know before release. Two CatBoost models estimate the chance of success and the box-office revenue.")
 
