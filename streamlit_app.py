@@ -1,6 +1,12 @@
 import sys, datetime as dt
 from pathlib import Path
-sys.path.insert(0, str(Path(__file__).resolve().parents[1]/"src"))
+HERE = Path(__file__).resolve().parent
+SRC = next((d/"src" for d in (HERE, HERE.parent) if (d/"src"/"predict.py").exists()), None)
+if SRC is None:
+    import streamlit as st
+    st.error("Folder src/ (with predict.py) not found. Upload src/, models/ and data/ to the repository.")
+    st.stop()
+sys.path.insert(0, str(SRC))
 import streamlit as st
 from predict import Predictor
 from features import GENRES
